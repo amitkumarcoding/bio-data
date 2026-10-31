@@ -242,6 +242,43 @@ h1{animation:up 1s .2s both;background:linear-gradient(100deg,#fff6df,#f0d48c 55
 #gal.one{display:block;max-width:420px;margin:0 auto}
 #gal.one .bt{aspect-ratio:376/530;border-radius:22px}
 @media(max-width:760px){#gal{grid-template-columns:1fr 1fr;grid-auto-rows:auto;gap:10px}#gal.one{max-width:320px}}
+
+/* admin panel */
+html.am-open{overflow:hidden}
+#adm{position:fixed;inset:0;z-index:300;display:none}#adm.on{display:block}
+.am-bd{position:absolute;inset:0;background:rgba(6,9,18,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.am-pn{position:absolute;top:0;right:0;bottom:0;width:min(540px,100%);display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border-left:1px solid var(--gold);box-shadow:-24px 0 60px -24px rgba(0,0,0,.6);font:400 14px/1.5 Inter,system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px)}
+.am-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,var(--hero1),var(--hero2));color:var(--on-hero)}
+.am-h b{display:block;font:600 26px/1.2 'Cormorant Garamond',Georgia,serif}.am-h small{color:var(--gold2);font-size:12px}
+.am-x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--gold2);background:none;color:var(--gold2);font-size:16px;cursor:pointer}
+.am-tools{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px 4px}
+.am-b{font:500 13px Inter,system-ui,sans-serif;padding:9px 14px;border-radius:99px;border:1px solid var(--gold);background:none;color:var(--gold);cursor:pointer;min-height:40px}
+.am-b:hover{background:var(--gold);color:#14213d}
+.am-b.pri{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#14213d;border-color:transparent}
+.am-b.dng{border-color:#c0564a;color:#c0564a}.am-b.dng:hover{background:#c0564a;color:#fff}
+.am-note{margin:8px 18px 0;padding:10px 12px;border-radius:12px;background:var(--surf);border:1px solid var(--line);color:var(--mute);font-size:12.5px}
+.am-s{padding:10px 18px 6px}
+.am-body{flex:1;overflow:auto;padding:4px 18px 18px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.am-g{border:1px solid var(--line);border-radius:14px;background:var(--surf);margin-top:10px;overflow:hidden}
+.am-g summary{cursor:pointer;padding:12px 14px;font:600 21px 'Cormorant Garamond',Georgia,serif;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.am-g summary::-webkit-details-marker{display:none}
+.am-g summary:after{content:"+";color:var(--gold);font:500 18px Inter,system-ui,sans-serif}.am-g[open] summary:after{content:"\2013"}
+.am-fl{padding:2px 14px 14px;display:grid;gap:12px}
+.am-lh{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;min-height:22px}
+.am-lh label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.am-rv{border:0;background:none;color:var(--gold);cursor:pointer;font-size:17px;line-height:1;padding:2px 6px;visibility:hidden}
+.am-r.chg .am-rv{visibility:visible}
+.am-pn input,.am-pn textarea,#adl input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:400 16px Inter,system-ui,sans-serif;outline:0}
+.am-pn textarea{resize:vertical;min-height:72px}
+.am-r.chg input,.am-r.chg textarea{border-color:var(--gold);box-shadow:0 0 0 2px rgba(184,137,58,.18)}
+.am-pn input:focus,.am-pn textarea:focus,#adl input:focus{border-color:var(--gold)}
+.am-f{padding:10px 18px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);color:var(--mute);font-size:12.5px}
+#adl{position:fixed;inset:0;z-index:310;display:grid;place-items:center;padding:20px;background:rgba(6,9,18,.7);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.am-lg{width:min(360px,100%);background:var(--surf);color:var(--ink);border:1px solid var(--gold);border-radius:20px;padding:26px 22px;text-align:center;font:400 14px/1.5 Inter,system-ui,sans-serif;display:grid;gap:12px}
+.am-lg h2{font-size:30px}.am-lg p{margin:0;color:var(--mute);font-size:13px}
+.am-er{min-height:18px;color:#c0564a;font-size:13px}
+.am-ln{background:none;border:0;color:var(--mute);cursor:pointer;font:13px Inter,system-ui,sans-serif}
+@media print{#adm,#adl{display:none!important}}
 </style>
 </head>
 <body>
@@ -383,6 +420,187 @@ g.onclick=function(e){var t=e.target.closest('.bt');if(t){show(+t.dataset.i);lb.
 lb.onclick=function(e){var c=e.target.classList;if(e.target===lb||c.contains('lx'))close();else if(c.contains('p'))show(cur-1);else if(c.contains('n'))show(cur+1)};
 addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
 var x0=0;lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1))});
+})();
+</script>
+<script>
+/* ===== Admin panel =====
+   Open with  yourpage.html#admin  ·  or Alt+Shift+A  ·  or tap the footer text 5 times.
+   Edits show instantly and are kept on THIS device. To update the live page for everyone,
+   use "Download details.json" and put the file next to index.html (Vite: the /public folder). */
+(function(){
+'use strict';
+var d=document,$=function(s,r){return(r||d).querySelector(s)},$$=function(s,r){return[].slice.call((r||d).querySelectorAll(s))};
+var LS='bd_local_edits_v1',PWK='bd_admin_pw_v1',SES='bd_admin_ok';
+function sget(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function sset(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function sdel(k){try{localStorage.removeItem(k)}catch(e){}}
+var txt=function(el){return el.textContent.trim()};
+var slug=function(t){return(t||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')};
+var enc=encodeURIComponent;
+var items=[],byKey={},vals={},pub={},loc={};
+try{loc=JSON.parse(sget(LS)||'{}')||{}}catch(e){loc={}}
+
+/* ---- keep WhatsApp / call links in sync with name, phone and ID ---- */
+var phoneRow=$$('.f').filter(function(f){var s=$('small',f);return s&&/phone/i.test(txt(s))})[0];
+var phoneB=phoneRow&&$('b',phoneRow);
+var meta=$('.meta');
+var metaM=meta?txt(meta).match(/Biodata ID\s+(\S+)\s*·\s*Last updated\s+(.+)$/):null;
+var ctx0={name:txt($('.hero h1')),phone:phoneB?txt(phoneB).replace(/\D/g,''):'',id:metaM?metaM[1]:''};
+var cur={name:ctx0.name,phone:ctx0.phone,id:ctx0.id},metaState={id:metaM?metaM[1]:'',date:metaM?metaM[2]:''};
+var links=$$('a[href*="wa.me"],a[href^="tel:"]');
+links.forEach(function(a){a.dataset.h0=a.getAttribute('href')});
+function relink(){links.forEach(function(a){var h=a.dataset.h0;
+ if(ctx0.phone)h=h.split(ctx0.phone).join(cur.phone);
+ if(ctx0.name)h=h.split(enc(ctx0.name)).join(enc(cur.name));
+ if(ctx0.id)h=h.split(enc(ctx0.id)).join(enc(cur.id));
+ a.setAttribute('href',h)})}
+function normPhone(v){var x=v.replace(/\D/g,'');if(x.length===10)x='91'+x;return x}
+
+/* ---- field registry ---- */
+function add(key,group,label,kind,get,set){
+ if(byKey[key]){var n=2;while(byKey[key+'-'+n])n++;key+='-'+n}
+ var it={key:key,group:group,label:label,kind:kind,set:set,def:get()};
+ byKey[key]=it;vals[key]=it.def;items.push(it);return it}
+
+/* header */
+var G0='Header (top of page)',h1=$('.hero h1');
+add('hero.name',G0,'Name','text',function(){return txt(h1)},function(v){h1.textContent=v;cur.name=v.trim()||ctx0.name;relink();var im=$('.photo img');if(im)im.alt=v});
+var tag=$('.tag');if(tag)add('hero.tagline',G0,'Tagline','area',function(){return txt(tag)},function(v){tag.textContent=v});
+var look=$('.look'),lookNode=look&&look.lastChild;
+if(lookNode&&lookNode.nodeType===3)add('hero.looking-for',G0,'Looking for (text)','area',function(){return lookNode.nodeValue.trim()},function(v){lookNode.nodeValue=v});
+$$('.chip').forEach(function(c,i){add('hero.chip-'+(i+1),G0,'Highlight chip '+(i+1)+' (empty = hide)','text',function(){return txt(c)},function(v){c.textContent=v;c.style.display=v.trim()?'':'none'})});
+
+/* number boxes */
+$$('.st').forEach(function(st,i){var b=$('b',st),lab=txt($('span',st));
+ add('stats.'+slug(lab),'Number boxes (under header)',lab+' — value','text',function(){return txt(b)},function(v){
+  b.textContent=v;var m=v.trim().match(/^(\d+)(.*)$/);
+  if(m){b.dataset.n=m[1];b.dataset.s=m[2]}else{delete b.dataset.n;delete b.dataset.s}})});
+
+/* sections */
+$$('main section').forEach(function(sec){
+ var h=$('h2',sec);if(!h)return;var title=txt(h),ts=slug(title);
+ var q=$('.q',sec);
+ if(q)add(ts+'.quote',title,'Quote','area',function(){return txt(q)},function(v){q.textContent=v});
+ $$('.f',sec).forEach(function(f){
+  var b=$('b',f),s=$('small',f);if(!b||!s||b.classList.contains('lk2'))return;
+  var isPhone=(f===phoneRow);
+  add(ts+'.'+slug(txt(s)),title,txt(s),'text',function(){return txt(b)},function(v){
+   b.textContent=v;f.style.display=v.trim()?'':'none';
+   if(isPhone){cur.phone=normPhone(v)||ctx0.phone;relink()}})});
+ $$('.vc',sec).forEach(function(vc,i){var em=$('em',vc),t=$('h3',vc),p=$('p',vc),n='Card '+(i+1);
+  if(em)add(ts+'.'+(i+1)+'.icon',title,n+' — icon','text',function(){return txt(em)},function(v){em.textContent=v});
+  if(t)add(ts+'.'+(i+1)+'.title',title,n+' — title','text',function(){return txt(t)},function(v){t.textContent=v});
+  if(p)add(ts+'.'+(i+1)+'.text',title,n+' — text','area',function(){return txt(p)},function(v){p.textContent=v})});
+ $$('.tl',sec).forEach(function(tl,i){var lab=['Education','Career'][i]||('Block '+(i+1));
+  $$('div',tl).forEach(function(row,j){var t=$('h3',row),s=$('span',row),n=lab+(j?' '+(j+1):'');
+   if(t)add(ts+'.'+(i+1)+'.'+(j+1)+'.title',title,n+' — title','text',function(){return txt(t)},function(v){t.textContent=v});
+   if(s)add(ts+'.'+(i+1)+'.'+(j+1)+'.sub',title,n+' — institute / company','text',function(){return txt(s)},function(v){s.textContent=v})})});
+ var pills=$$('.pill',sec);
+ if(pills.length){var box=pills[0].parentNode;
+  add(ts+'.list',title,'Interests (separate with commas)','area',
+   function(){return $$('.pill',box).map(txt).join(', ')},
+   function(v){$$('.pill',box).forEach(function(p){p.remove()});
+    v.split(/[,\n]/).map(function(x){return x.trim()}).filter(Boolean).forEach(function(x){var s=d.createElement('span');s.className='pill';s.textContent=x;box.appendChild(s)})})}
+});
+
+/* footer */
+var GF='Footer';
+if(meta&&metaM){
+ var setMeta=function(){meta.textContent='Biodata ID '+metaState.id+' · Last updated '+metaState.date};
+ add('footer.biodata-id',GF,'Biodata ID','text',function(){return metaState.id},function(v){metaState.id=v.trim()||ctx0.id;cur.id=metaState.id;setMeta();relink()});
+ add('footer.last-updated',GF,'Last updated (date text)','text',function(){return metaState.date},function(v){metaState.date=v;setMeta()})}
+var foot=$('footer'),fn=foot&&foot.lastChild;
+if(fn&&fn.nodeType===3)add('footer.message',GF,'Blessing message','area',function(){return fn.nodeValue.trim()},function(v){fn.nodeValue=v});
+
+/* ---- apply saved values ---- */
+function applyMap(m){Object.keys(m||{}).forEach(function(k){var it=byKey[k];if(it&&typeof m[k]==='string'){it.set(m[k]);vals[k]=m[k]}})}
+applyMap(loc);
+if(window.fetch&&location.protocol!=='file:'){
+ fetch('details.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():Promise.reject()}).then(function(t){
+  var o=JSON.parse(t),m=o&&o.fields?o.fields:o;
+  if(m&&typeof m==='object'){pub=m;applyMap(pub);applyMap(loc);if(panel)refresh()}
+ }).catch(function(){})}
+
+function exportJSON(){var o={};items.forEach(function(it){if(vals[it.key]!==it.def)o[it.key]=vals[it.key]});
+ return JSON.stringify({version:1,updated:new Date().toISOString().slice(0,10),fields:o},null,2)}
+
+/* ---- password gate (convenience only: the page is static, so edits never reach other visitors without details.json) ---- */
+function hash(s){var h1=0xdeadbeef,h2=0x41c6ce57,c;for(var i=0;i<s.length;i++){c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}
+ h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+ return(4294967296*(2097151&h2)+(h1>>>0)).toString(36)}
+function unlocked(){try{return sessionStorage.getItem(SES)==='1'}catch(e){return false}}
+function login(done){
+ var has=sget(PWK),o=d.createElement('div');o.id='adl';
+ o.innerHTML='<form class="am-lg" autocomplete="off"><h2></h2><p></p><input type="password" placeholder="Password" autocomplete="off"><button class="am-b pri" type="submit"></button><div class="am-er" role="alert"></div><button type="button" class="am-ln">Cancel</button></form>';
+ $('h2',o).textContent=has?'Admin login':'Create admin password';
+ $('p',o).textContent=has?'Enter your admin password to edit the details.':'Choose a password (at least 4 characters). It is stored only in this browser.';
+ $('.am-b',o).textContent=has?'Unlock':'Create & open';
+ d.body.appendChild(o);var inp=$('input',o),er=$('.am-er',o);setTimeout(function(){inp.focus()},50);
+ function close(){o.remove();if(location.hash==='#admin')history.replaceState(null,'',location.pathname+location.search)}
+ $('.am-ln',o).onclick=close;
+ $('form',o).onsubmit=function(e){e.preventDefault();var v=inp.value;
+  if(!has){if(v.length<4){er.textContent='Use at least 4 characters.';return}sset(PWK,hash('bd:'+v))}
+  else if(hash('bd:'+v)!==has){er.textContent='Wrong password.';inp.select();return}
+  try{sessionStorage.setItem(SES,'1')}catch(x){}o.remove();done()}}
+
+/* ---- panel ---- */
+var panel,statusEl,searchEl;
+function changed(){return items.filter(function(it){return vals[it.key]!==it.def}).length}
+function status(msg){if(!statusEl)return;var n=changed();statusEl.textContent=msg||(n?n+' field'+(n>1?'s':'')+' changed · saved on this device':'No changes yet')}
+function mark(it){if(it.row)it.row.classList.toggle('chg',vals[it.key]!==it.def)}
+function refresh(){items.forEach(function(it){if(it.inp)it.inp.value=vals[it.key];mark(it)});status()}
+function change(it,v){it.set(v);vals[it.key]=v;loc[it.key]=v;sset(LS,JSON.stringify(loc));mark(it);status()}
+function flash(m){status(m);setTimeout(function(){status()},2500)}
+function filter(){var q=searchEl.value.trim().toLowerCase();
+ items.forEach(function(it){it.row.hidden=q&&(it.label+' '+it.group+' '+vals[it.key]).toLowerCase().indexOf(q)<0});
+ $$('.am-g',panel).forEach(function(g){var any=$$('.am-r',g).some(function(r){return!r.hidden});g.hidden=!any;if(q)g.open=any})}
+function build(){
+ if(panel)return;
+ panel=d.createElement('div');panel.id='adm';
+ panel.innerHTML='<div class="am-bd"></div><aside class="am-pn" role="dialog" aria-label="Admin panel">'+
+ '<header class="am-h"><div><b>Admin panel</b><small>Edit the details shown on this page</small></div><button type="button" class="am-x" aria-label="Close">✕</button></header>'+
+ '<div class="am-tools"><button type="button" class="am-b pri" data-a="dl">Download details.json</button><button type="button" class="am-b" data-a="copy">Copy</button><button type="button" class="am-b" data-a="imp">Import</button><button type="button" class="am-b" data-a="pw">Password</button><button type="button" class="am-b dng" data-a="reset">Discard my edits</button><input type="file" accept=".json,application/json" hidden></div>'+
+ '<div class="am-note">Changes appear instantly and are saved on <b>this device only</b>. To update the live page for everyone: tap <b>Download details.json</b>, put the file next to <b>index.html</b> (Vite: the <b>public</b> folder) and redeploy. Photos: add or replace files in <b>src/assets/photo</b>.</div>'+
+ '<div class="am-s"><input type="search" placeholder="Search fields…" aria-label="Search fields"></div>'+
+ '<div class="am-body"></div><footer class="am-f"><span class="am-st"></span></footer></aside>';
+ d.body.appendChild(panel);
+ var body=$('.am-body',panel),groups={},idx=0;statusEl=$('.am-st',panel);searchEl=$('.am-s input',panel);
+ items.forEach(function(it){
+  var g=groups[it.group];
+  if(!g){var de=d.createElement('details');de.className='am-g';if(!Object.keys(groups).length)de.open=true;de.innerHTML='<summary></summary><div class="am-fl"></div>';
+   $('summary',de).textContent=it.group;body.appendChild(de);g=groups[it.group]=$('.am-fl',de)}
+  var id='am-f'+(idx++),r=d.createElement('div');r.className='am-r';
+  r.innerHTML='<div class="am-lh"><label></label><button type="button" class="am-rv" title="Revert to original" aria-label="Revert to original">↺</button></div>';
+  var lb=$('label',r);lb.textContent=it.label;lb.htmlFor=id;
+  var inp=d.createElement(it.kind==='area'?'textarea':'input');inp.id=id;if(it.kind==='area')inp.rows=3;else inp.type='text';inp.value=vals[it.key];
+  inp.addEventListener('input',function(){change(it,inp.value)});
+  $('.am-rv',r).onclick=function(){change(it,it.def);inp.value=it.def};
+  r.appendChild(inp);g.appendChild(r);it.row=r;it.inp=inp;mark(it)});
+ status();
+ searchEl.addEventListener('input',filter);
+ $('.am-bd',panel).onclick=$('.am-x',panel).onclick=closeAdmin;
+ var file=$('input[type=file]',panel);
+ $('.am-tools',panel).addEventListener('click',function(e){var a=e.target.getAttribute&&e.target.getAttribute('data-a');if(!a)return;
+  if(a==='dl'){var u=URL.createObjectURL(new Blob([exportJSON()],{type:'application/json'})),l=d.createElement('a');l.href=u;l.download='details.json';d.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},1000);flash('Downloaded details.json')}
+  else if(a==='copy'){var j=exportJSON();if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(j).then(function(){flash('Copied to clipboard')},function(){prompt('Copy this JSON:',j)});else prompt('Copy this JSON:',j)}
+  else if(a==='imp'){file.click()}
+  else if(a==='pw'){var p=prompt('New admin password (at least 4 characters):');if(p&&p.length>=4){sset(PWK,hash('bd:'+p));flash('Password changed')}else if(p!==null)flash('Password not changed (too short)')}
+  else if(a==='reset'){if(confirm('Discard all edits saved on this device and reload the page?')){sdel(LS);location.reload()}}});
+ file.addEventListener('change',function(){var f=file.files&&file.files[0];if(!f)return;var rd=new FileReader();
+  rd.onload=function(){try{var o=JSON.parse(rd.result),m=o&&o.fields?o.fields:o,n=0;
+   Object.keys(m).forEach(function(k){if(byKey[k]&&typeof m[k]==='string'){change(byKey[k],m[k]);n++}});refresh();flash('Imported '+n+' field'+(n===1?'':'s'))}
+   catch(x){flash('That file is not a valid details.json')}file.value=''};rd.readAsText(f)})}
+function show(){build();panel.classList.add('on');d.documentElement.classList.add('am-open')}
+function openAdmin(){if(panel&&panel.classList.contains('on'))return;if(unlocked())show();else if(!$('#adl'))login(show)}
+function closeAdmin(){if(panel)panel.classList.remove('on');d.documentElement.classList.remove('am-open');if(location.hash==='#admin')history.replaceState(null,'',location.pathname+location.search)}
+
+/* ---- ways to open it ---- */
+function chk(){if(location.hash==='#admin')openAdmin()}
+addEventListener('hashchange',chk);chk();
+addEventListener('keydown',function(e){
+ if(e.altKey&&e.shiftKey&&(e.key==='A'||e.key==='a')){e.preventDefault();openAdmin()}
+ else if(e.key==='Escape'&&panel&&panel.classList.contains('on'))closeAdmin()});
+if(foot){var taps=0,tt;foot.addEventListener('click',function(){taps++;clearTimeout(tt);tt=setTimeout(function(){taps=0},1500);if(taps>=5){taps=0;openAdmin()}})}
 })();
 </script>
 </body>
