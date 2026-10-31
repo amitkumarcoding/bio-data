@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Marriage Biodata</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&family=Tillana:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&family=Tillana:wght@600;800&family=Noto+Sans+Devanagari:wght@300;400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#faf6ee;--surf:#fff;--ink:#1b2236;--mute:#6b7185;--gold:#b8893a;--gold2:#e2c27d;--line:#e8dfcc;--hero1:#14213d;--hero2:#24365f;--on-hero:#f7efdc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1324;--surf:#151d35;--ink:#f1e9d6;--mute:#9aa2bd;--gold:#e2c27d;--gold2:#b8893a;--line:#26304f;--hero1:#0a0f1e;--hero2:#18244a}}
@@ -155,6 +155,11 @@ footer:before{content:"\965 \2726 \965";display:block;color:var(--gold);font-siz
 @media(max-width:760px){.st:nth-child(2n){border-right:0}.st:nth-child(-n+2){border-bottom:1px solid var(--line)}.card{padding:24px 20px}.card:before{left:20px;right:20px}section{margin-top:64px}}
 @media print{#lb{display:none}.rq{display:none}#bg{display:none}#gate{display:none}.top,.cta,.fab,#nav,#pg,#sp,.mandala{display:none}.rv,.f{opacity:1!important;transform:none!important}body{background:#fff}.hero{padding-bottom:40px}section{break-inside:avoid;margin-top:30px}}
 
+html[lang="hi"] body,html[lang="hi"] .am-pn{font-family:'Noto Sans Devanagari',Inter,system-ui,sans-serif;line-height:1.8}
+html[lang="hi"] h1,html[lang="hi"] h2,html[lang="hi"] h3,html[lang="hi"] .q,html[lang="hi"] .tag,html[lang="hi"] .st b,html[lang="hi"] .sh:before{font-family:'Noto Serif Devanagari','Cormorant Garamond',Georgia,serif;letter-spacing:0}
+html[lang="hi"] h1{line-height:1.25}
+html[lang="hi"] .eyebrow,html[lang="hi"] .f small,html[lang="hi"] .st span,html[lang="hi"] .meta,html[lang="hi"] .look span{letter-spacing:.04em;text-transform:none}
+html[lang="hi"] .q{font-style:normal}
 /* hero redesign */
 .hero{padding-top:calc(28px + env(safe-area-inset-top,0px))}
 .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 18% 62%,rgba(226,194,125,.14),transparent 70%),radial-gradient(40% 30% at 50% 0,rgba(226,194,125,.10),transparent 70%);pointer-events:none}
@@ -298,12 +303,12 @@ html.am-open{overflow:hidden}
 <h1>Amit Kumar</h1>
 <p class="tag">A grounded, family-oriented software professional seeking a kind and well-educated life partner.</p>
 <p class="look"><span>Looking for</span>A caring, educated and family-oriented partner, aged 23–27, who values honesty, togetherness and a warm home.</p>
-<div class="chips"><span class="chip">31 yrs</span><span class="chip">5.9 ft</span><span class="chip">New Delhi</span><span class="chip">Software Engineer</span><span class="chip">MCA</span></div>
+<div class="chips"><span class="chip">31 yrs</span><span class="chip">5′ 9″ · 178 cm</span><span class="chip">New Delhi</span><span class="chip">Software Engineer</span><span class="chip">MCA</span></div>
 </div></div></div></header>
 <nav id="nav"></nav>
 
 <main>
-<section class="stats"><div class="st"><b data-n="31">31</b><span>Years</span></div><div class="st"><b data-n="178" data-s=" cm">178 cm</b><span>Height</span></div><div class="st"><b data-n="2">2</b><span>Brothers</span></div><div class="st"><b data-n="1">1</b><span>Sister</span></div></section>
+<section class="stats"><div class="st"><b data-n="31">31</b><span>Years</span></div><div class="st"><b data-n="178" data-s=" cm">178 cm</b><span>Height · 5′ 9″</span></div><div class="st"><b data-n="2">2</b><span>Brothers</span></div><div class="st"><b data-n="1">1</b><span>Sister</span></div></section>
 <section><div class="sh"><i>✦</i><h2>About Me</h2></div>
 <div class="card"><p class="q">“I value honesty, humour and a calm home. I enjoy my work, love travelling with family, and believe a marriage is a partnership of equals built on respect.”</p></div></section>
 
@@ -326,7 +331,7 @@ html.am-open{overflow:hidden}
 <div class="f"><small>Gender</small><b>Male</b></div>
 <div class="f"><small>Date of Birth</small><b>15 May 1995</b></div>
 <div class="f"><small>Age</small><b>31 Years</b></div>
-<div class="f"><small>Height</small><b>5.9 ft (178 cm)</b></div>
+<div class="f"><small>Height</small><b>5′ 9″ (178 cm)</b></div>
 <div class="f"><small>Complexion</small><b>Fair</b></div>
 <div class="f"><small>Marital Status</small><b>Single</b></div>
 <div class="f"><small>Mother Tongue</small><b>Hindi</b></div>
@@ -399,15 +404,56 @@ addEventListener('scroll',sc,{passive:true});sc();
 <script>
 (function(){
 var d=document,r=d.documentElement;
-var H={'About Me':'मेरे बारे में','Core Values':'मूल्य','Personal Details':'व्यक्तिगत विवरण','Horoscope & Religion':'कुंडली व धर्म','Education & Career':'शिक्षा व करियर','Family Background':'पारिवारिक पृष्ठभूमि','Interests & Lifestyle':'रुचियाँ व जीवनशैली','Partner Preferences':'जीवनसाथी से अपेक्षाएँ','Gallery':'गैलरी','Contact':'संपर्क','About':'परिचय','Core':'मूल्य','Personal':'व्यक्तिगत','Horoscope':'कुंडली','Education':'शिक्षा','Family':'परिवार','Interests':'रुचियाँ','Partner':'अपेक्षाएँ','Gender':'लिंग','Mother Tongue':'मातृभाषा','Caste':'जाति','Sub Caste':'उप-जाति','Ancestors Origin':'पैतृक मूल','Brothers':'भाई','Sister':'बहन','Sisters':'बहनें','Full Name':'पूरा नाम','Date of Birth':'जन्म तिथि','Age':'आयु','Height':'कद','Weight':'वज़न','Complexion':'रंग','Body Type':'शारीरिक बनावट','Marital Status':'वैवाहिक स्थिति','Diet':'आहार','Smoking / Drinking':'धूम्रपान / मद्यपान','Languages':'भाषाएँ','Current City':'वर्तमान शहर','Religion':'धर्म','Caste / Community':'जाति / समुदाय','Gotra':'गोत्र','Rashi (Moon Sign)':'राशि','Nakshatra':'नक्षत्र','Manglik':'मांगलिक','Time of Birth':'जन्म समय','Place of Birth':'जन्म स्थान','Annual Income':'वार्षिक आय','Father':'पिता','Mother':'माता','Siblings':'भाई-बहन','Family Type':'परिवार का प्रकार','Family Status':'पारिवारिक स्थिति','Native Place':'मूल निवास','Residence':'निवास','Profession':'व्यवसाय','Location':'स्थान','Values':'मूल्य','Community':'समुदाय','Contact Person':'संपर्क व्यक्ति','Phone / WhatsApp':'फ़ोन / व्हाट्सऐप','Email':'ईमेल','Address':'पता','Years':'वर्ष','Yrs Experience':'वर्ष अनुभव','Family Members':'परिवार के सदस्य','Family First':'परिवार सर्वोपरि','Ambition & Growth':'महत्वाकांक्षा व प्रगति','Faith & Culture':'आस्था व संस्कृति','Marriage Biodata':'विवाह बायोडाटा','Immediate Family':'निकट परिवार','Paternal Side':'पैतृक पक्ष','Maternal Side':'मातृ पक्ष','Grandfather (Dada)':'दादाजी','Uncle (Chacha)':'चाचा','Aunt (Bua)':'बुआ','Grandfather (Nana)':'नानाजी','Uncle (Mama)':'मामा','Maternal Home':'ननिहाल','Kundli':'कुंडली','Request Kundli PDF':'कुंडली PDF माँगें','Request Horoscope':'कुंडली माँगें','Request Salary Details':'वेतन विवरण माँगें','Call Family':'परिवार को कॉल करें','WhatsApp':'व्हाट्सऐप','Looking for':'मेरी अपेक्षा','Private Biodata':'निजी बायोडाटा','🔒 Shared on request':'🔒 माँगने पर उपलब्ध','Biodata ID BD-0142 · Last updated 31 October 2026':'बायोडाटा आईडी BD-0142 · अंतिम अपडेट 31 अक्तूबर 2026'},on=false,hb=d.getElementById('hi');
-hb.onclick=function(){on=!on;r.lang=on?'hi':'en';hb.textContent=on?'English':'हिंदी';[].forEach.call(d.querySelectorAll('h2,small,.st span,.eyebrow,.vc h3,#nav a,.sub,.look span,.meta,.lk2,.rq,.cta a'),function(e){if(e.dataset.en==null)e.dataset.en=e.textContent;e.textContent=on?(H[e.dataset.en]||e.dataset.en):e.dataset.en})};
+var H={
+/* headings, labels, buttons */
+'About Me':'मेरे बारे में','Partner Preferences':'जीवनसाथी से अपेक्षाएँ','Core Values':'मूल्य','Personal Details':'व्यक्तिगत विवरण','Horoscope & Religion':'कुंडली व धर्म','Education & Career':'शिक्षा व करियर','Family Background':'पारिवारिक पृष्ठभूमि','Interests & Lifestyle':'रुचियाँ व जीवनशैली','Gallery':'गैलरी','Contact':'संपर्क',
+'About':'परिचय','Core':'मूल्य','Personal':'व्यक्तिगत','Horoscope':'कुंडली','Education':'शिक्षा','Family':'परिवार','Interests':'रुचियाँ','Partner':'अपेक्षाएँ',
+'Gender':'लिंग','Mother Tongue':'मातृभाषा','Caste':'जाति','Sub Caste':'उप-जाति','Ancestors Origin':'पैतृक मूल','Brothers':'भाई','Sister':'बहन','Sisters':'बहनें','Full Name':'पूरा नाम','Date of Birth':'जन्म तिथि','Age':'आयु','Height':'ऊँचाई','Height · 5′ 9″':'ऊँचाई · 5′ 9″','Complexion':'रंग','Marital Status':'वैवाहिक स्थिति','Diet':'आहार','Current City':'वर्तमान शहर','Religion':'धर्म','Gotra':'गोत्र','Rashi (Moon Sign)':'राशि (चंद्र राशि)','Time of Birth':'जन्म समय','Place of Birth':'जन्म स्थान','Annual Income':'वार्षिक आय','Father':'पिता','Mother':'माता','Native Place':'मूल निवास','Residence':'निवास','Profession':'व्यवसाय','Location':'स्थान','Values':'मूल्य','Community':'समुदाय','Phone / WhatsApp':'फ़ोन / व्हाट्सऐप','Address':'पता','Years':'वर्ष',
+'Family First':'परिवार सर्वोपरि','Ambition & Growth':'महत्वाकांक्षा व प्रगति','Faith & Culture':'आस्था व संस्कृति','Marriage Biodata':'विवाह बायोडाटा','Immediate Family':'निकट परिवार',
+'Request Horoscope':'कुंडली माँगें','Request Salary Details':'वेतन विवरण माँगें','Call Family':'परिवार को कॉल करें','WhatsApp':'व्हाट्सऐप','Looking for':'मेरी अपेक्षा','🔒 Shared on request':'🔒 माँगने पर उपलब्ध',
+'Biodata ID BD-0142 · Last updated 31 October 2026':'बायोडाटा आईडी BD-0142 · अंतिम अपडेट 31 अक्तूबर 2026',
+/* values */
+'Amit Kumar':'अमित कुमार','Male':'पुरुष','15 May 1995':'15 मई 1995','31 Years':'31 वर्ष','31 yrs':'31 वर्ष','5′ 9″ (178 cm)':'5′ 9″ (178 सेमी)','5′ 9″ · 178 cm':'5′ 9″ · 178 सेमी','178 cm':'178 सेमी','Fair':'गोरा','Single':'अविवाहित','Hindi':'हिंदी','New Delhi, India':'नई दिल्ली, भारत','New Delhi':'नई दिल्ली','Software Engineer':'सॉफ्टवेयर इंजीनियर','MCA':'एमसीए',
+'23 – 27 Years':'23 – 27 वर्ष','5′ 2″ and above':'5′ 2″ और उससे अधिक','Graduate or above':'स्नातक या उससे ऊपर','Working or homemaker, open':'नौकरीपेशा या गृहिणी, दोनों स्वीकार्य','Vegetarian preferred':'शाकाहारी को प्राथमिकता','Delhi NCR / Open to relocate':'दिल्ली एनसीआर / अन्यत्र जाने को तैयार','Family-minded, caring, independent':'परिवार-प्रेमी, संवेदनशील, आत्मनिर्भर','Open':'कोई भी',
+'Hindu':'हिंदू','Nonia':'नोनिया','Mahato':'महतो','Kashyap':'कश्यप','Kumbha (Aquarius)':'कुंभ','12:27 AM':'रात 12:27 बजे','Bihar (Chhapra)':'बिहार (छपरा)',
+'Master in Computer Application (MCA)':'मास्टर ऑफ कंप्यूटर एप्लीकेशन (एमसीए)','Guru Gobind Singh Indraprastha University':'गुरु गोबिंद सिंह इंद्रप्रस्थ विश्वविद्यालय','To The New Private Limited':'टू द न्यू प्राइवेट लिमिटेड',
+'Mr. Ramanand Mahato · Retired Govt. Officer':'श्री रामानंद महतो · सेवानिवृत्त सरकारी अधिकारी','Mrs. Prabhawati Devi · Housewife':'श्रीमती प्रभावती देवी · गृहिणी','2 (1 Married)':'2 (1 विवाहित)','1 (Unmarried)':'1 (अविवाहित)',
+'Travel':'यात्रा','Fitness & Gym':'फिटनेस और जिम','Cricket':'क्रिकेट','Photography':'फ़ोटोग्राफ़ी','Reading':'पढ़ना','Cooking':'खाना बनाना','Music':'संगीत','Trekking':'ट्रेकिंग',
+/* sentences */
+'A grounded, family-oriented software professional seeking a kind and well-educated life partner.':'एक सुलझे हुए, परिवार-प्रेमी सॉफ्टवेयर पेशेवर, जिन्हें एक दयालु और सुशिक्षित जीवनसाथी की तलाश है।',
+'A caring, educated and family-oriented partner, aged 23–27, who values honesty, togetherness and a warm home.':'एक संवेदनशील, सुशिक्षित और परिवार-प्रेमी जीवनसाथी, आयु 23–27 वर्ष, जो ईमानदारी, साथ और अपनेपन भरे घर को महत्व देती हो।',
+'“I value honesty, humour and a calm home. I enjoy my work, love travelling with family, and believe a marriage is a partnership of equals built on respect.”':'“मैं ईमानदारी, हास्य-विनोद और शांत घर को महत्व देता हूँ। मुझे अपना काम पसंद है, परिवार के साथ यात्रा करना अच्छा लगता है, और मेरा मानना है कि विवाह आपसी सम्मान पर टिकी बराबरी की साझेदारी है।”',
+'Deep respect for elders and close bonds with relatives.':'बड़ों के प्रति गहरा सम्मान और रिश्तेदारों से आत्मीय जुड़ाव।',
+'Career-driven, always learning, supportive of my partner’s goals.':'अपने करियर के प्रति समर्पित, सदा सीखने को तत्पर, और जीवनसाथी के लक्ष्यों में सहयोगी।',
+'Rooted in tradition while open-minded and modern.':'परंपराओं से जुड़ा हुआ, साथ ही खुले विचारों वाला और आधुनिक।',
+'May this union be blessed with love and happiness ✦':'यह बंधन प्रेम और सुख से आशीर्वादित हो ✦'
+};
+var SEL='h1,h2,h3,small,.st span,.look span,.eyebrow,#nav a,.sub,.meta,.lk2,.rq,.cta a,.tag,.q,.chip,.pill,.vc p,.tl span,.f b';
+var on=false,hb=d.getElementById('hi');
+function T(e,hi){
+ var t=e.textContent.trim();
+ if(hi){e.dataset.en=e.textContent;if(H[t])e.textContent=H[t]}
+ else if(e.dataset.en!=null){e.textContent=e.dataset.en;delete e.dataset.en}
+}
+function TN(n,hi,key){ /* trailing text node (looking-for line, footer blessing) */
+ if(!n||n.nodeType!==3)return;
+ if(hi){n._en=n.nodeValue;var t=n.nodeValue.trim();if(H[t])n.nodeValue=H[t]}
+ else if(n._en!=null){n.nodeValue=n._en;n._en=null}
+}
+hb.onclick=function(){
+ on=!on;r.lang=on?'hi':'en';hb.textContent=on?'English':'हिंदी';
+ [].forEach.call(d.querySelectorAll(SEL),function(e){T(e,on)});
+ var lk=d.querySelector('.look');if(lk)TN(lk.lastChild,on);
+ var ft=d.querySelector('footer');if(ft)TN(ft.lastChild,on);
+ d.title=on?'विवाह बायोडाटा':'Marriage Biodata';
+};
 })();
 </script>
 <script>(function(){var b=document.getElementById('bg');for(var i=0;i<18;i++){var e=document.createElement('i');e.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;--s:'+(2+Math.random()*2.5)+'px;--d:'+(4+Math.random()*5)+'s;--l:-'+Math.random()*9+'s';b.appendChild(e)}})();</script>
 <script type="module">(function(){
 var d=document,g=d.getElementById('gal');if(!g)return;
 /* ADD PHOTOS: add more entries like {c:'With Family',s:'photos/family.jpg'} separated by commas. c = caption, s = image path or URL */
-var photoUrls=import.meta.glob('./src/assets/photo/*.{png,jpg,jpeg}',{eager:true,query:'?url',import:'default'});var P=Object.keys(photoUrls).sort(function(a,b){return parseInt(a.match(/\d+/)[0],10)-parseInt(b.match(/\d+/)[0],10)}).map(function(path,index){return {c:index===0?'Portrait':'Photo '+(index+1),s:photoUrls[path]}});
+function run(P){
 function inner(p){return p.s?'<img src="'+p.s+'" alt="'+p.c+'" loading="lazy">':'<span class="ph" style="--g:linear-gradient(150deg,'+p.g+')"><em>'+p.e+'</em><span>Photo coming soon</span></span>'}
 g.innerHTML=P.map(function(p,i){return '<button class="bt '+p.k+'" data-i="'+i+'" style="transition-delay:'+(i*90)+'ms" aria-label="Open '+p.c+'">'+inner(p)+'<span class="cp">'+p.c+'</span></button>'}).join('');
 g.classList.toggle('one',P.length<2);
@@ -420,6 +466,20 @@ g.onclick=function(e){var t=e.target.closest('.bt');if(t){show(+t.dataset.i);lb.
 lb.onclick=function(e){var c=e.target.classList;if(e.target===lb||c.contains('lx'))close();else if(c.contains('p'))show(cur-1);else if(c.contains('n'))show(cur+1)};
 addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
 var x0=0;lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1))});
+}
+var raw=null;
+try{raw=import.meta.glob('./src/assets/photo/*.{png,jpg,jpeg}',{eager:true,query:'?url',import:'default'})}catch(e){raw=null}
+function num(x){var m=x.match(/(\d+)\.\w+$/);return m?parseInt(m[1],10):0}
+function lab(i){return i===0?'Portrait':'Photo '+(i+1)}
+if(raw&&Object.keys(raw).length){
+ run(Object.keys(raw).sort(function(a,b){return num(a)-num(b)}).map(function(k,i){return{c:lab(i),s:raw[k]}}));
+}else{
+ /* not running under Vite: probe src/assets/photo/1.jpg ... 20.jpg */
+ var found=[],left=20;
+ for(var n=1;n<=20;n++)(function(n){var im=new Image(),u='./src/assets/photo/'+n+'.jpg';
+  function done(ok){if(ok)found.push({n:n,s:u});if(--left===0){found.sort(function(a,b){return a.n-b.n});run(found.map(function(f,i){return{c:lab(i),s:f.s}}))}}
+  im.onload=function(){done(true)};im.onerror=function(){done(false)};im.src=u})(n);
+}
 })();
 </script>
 <script>
