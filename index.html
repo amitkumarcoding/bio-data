@@ -221,6 +221,20 @@ footer{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
 @media(max-width:380px){.chip{font-size:12px;padding:6px 12px}.card{padding:20px 16px}.eyebrow{letter-spacing:.2em}.photo{width:190px;height:240px}.photo div{font-size:58px}}
 @media(max-height:500px) and (orientation:landscape){.hero{padding-bottom:70px}.ls{height:78vh;height:78dvh}.lv{top:50%;bottom:auto}}
 @media(hover:none){.card:hover,.vc:hover{transform:none}}
+
+/* flicker fix */
+.photo,.photo div{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.photo{will-change:transform;transform:translateZ(0);-webkit-transform:translateZ(0)}
+.mandala,#sp,#sp i{will-change:transform;transform:translateZ(0)}
+.mandala{-webkit-mask:none;mask:none;-webkit-mask-image:none;background:repeating-conic-gradient(rgba(226,194,125,.16) 0 4deg,transparent 4deg 12deg);-webkit-clip-path:circle(50%);clip-path:circle(50%)}
+@media(max-width:760px){
+.photo{animation:pop 1s both;will-change:auto}
+.photo:after{display:none}
+.top,.chip,.look{-webkit-backdrop-filter:none;backdrop-filter:none}
+.mandala,.mandala:after{animation:none}
+#sp{display:none}
+h1{animation:up 1s .2s both;background:linear-gradient(100deg,#fff6df,#f0d48c 55%,#e2c27d);-webkit-background-clip:text;background-clip:text}
+}
 </style>
 </head>
 <body>
