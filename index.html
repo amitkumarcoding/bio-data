@@ -292,6 +292,7 @@ img,svg.gn{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-s
 .photo div{position:relative}
 .photo div:after,.bt:after,.ls:after{content:"";position:absolute;inset:0;background:transparent}
 .bt{position:relative}.ls{position:relative}
+.ss-hide .photo,.ss-hide .bt,.ss-hide .ls,.ss-hide #lb img{opacity:0!important;transition:none!important}
 @media print{img{display:none!important}}
 </style>
 <style id="v3">
@@ -794,6 +795,21 @@ d.addEventListener('selectstart',function(e){if(isImg(e.target)&&!isField(e.targ
 d.addEventListener('keydown',function(e){
  var k=(e.key||'').toLowerCase();
  if((e.ctrlKey||e.metaKey)&&(k==='s'||k==='p')&&!isField(e.target)){e.preventDefault()}
+});
+
+/* ---- screenshot deterrent: hide photos on blur / capture shortcuts ---- */
+var root=d.documentElement,hold;
+function hide(ms){root.classList.add('ss-hide');clearTimeout(hold);if(ms)hold=setTimeout(function(){if(d.hasFocus()&&!d.hidden)root.classList.remove('ss-hide')},ms)}
+function show(){clearTimeout(hold);root.classList.remove('ss-hide')}
+addEventListener('blur',function(){hide()});
+addEventListener('focus',show);
+d.addEventListener('visibilitychange',function(){d.hidden?hide():show()});
+function clip(){try{navigator.clipboard&&navigator.clipboard.writeText(' ')}catch(x){}}
+d.addEventListener('keyup',function(e){if(e.key==='PrintScreen'){hide(2500);clip()}});
+d.addEventListener('keydown',function(e){
+ var k=(e.key||'').toLowerCase();
+ if(e.key==='PrintScreen'){hide(2500);clip()}
+ else if((e.metaKey||e.shiftKey&&e.ctrlKey)&&e.shiftKey&&/^[345s]$/.test(k)&&!isField(e.target)){hide(2500)}
 });
 })();
 </script>
