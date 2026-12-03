@@ -294,6 +294,12 @@ img,svg.gn{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-s
 .bt{position:relative}.ls{position:relative}
 .ss-hide .photo,.ss-hide .bt,.ss-hide .ls,.ss-hide #lb img{opacity:0!important;transition:none!important}
 @media print{img{display:none!important}}
+/* ---- whole-site screenshot deterrent ---- */
+.ss-hide body>*{visibility:hidden!important}
+.ss-hide body{background:#000!important}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable=true]{-webkit-user-select:text;user-select:text}
+@media print{html,body{display:none!important}}
 </style>
 <style id="v3">
 /* ===== V3: editorial bento redesign ===== */
@@ -789,12 +795,14 @@ if(foot){var taps=0,tt;foot.addEventListener('click',function(){taps++;clearTime
 var d=document;
 function isImg(t){return t&&t.closest&&t.closest('img,.photo,.bt,.ls,#lb,picture')}
 function isField(t){return t&&t.closest&&t.closest('input,textarea,[contenteditable=true]')}
-d.addEventListener('contextmenu',function(e){if(isImg(e.target)&&!isField(e.target))e.preventDefault()});
+d.addEventListener('contextmenu',function(e){if(!isField(e.target))e.preventDefault()});
+d.addEventListener('copy',function(e){if(!isField(e.target))e.preventDefault()});
+d.addEventListener('cut',function(e){if(!isField(e.target))e.preventDefault()});
 d.addEventListener('dragstart',function(e){if(isImg(e.target))e.preventDefault()});
-d.addEventListener('selectstart',function(e){if(isImg(e.target)&&!isField(e.target))e.preventDefault()});
+d.addEventListener('selectstart',function(e){if(!isField(e.target))e.preventDefault()});
 d.addEventListener('keydown',function(e){
  var k=(e.key||'').toLowerCase();
- if((e.ctrlKey||e.metaKey)&&(k==='s'||k==='p')&&!isField(e.target)){e.preventDefault()}
+ if((e.ctrlKey||e.metaKey)&&(k==='s'||k==='p'||k==='u')&&!isField(e.target)){e.preventDefault();hide(1500)}
 });
 
 /* ---- screenshot deterrent: hide photos on blur / capture shortcuts ---- */
@@ -809,6 +817,7 @@ d.addEventListener('keyup',function(e){if(e.key==='PrintScreen'){hide(2500);clip
 d.addEventListener('keydown',function(e){
  var k=(e.key||'').toLowerCase();
  if(e.key==='PrintScreen'){hide(2500);clip()}
+ else if(e.key==='Meta'||e.key==='OS'){hide(2500)}
  else if((e.metaKey||e.shiftKey&&e.ctrlKey)&&e.shiftKey&&/^[345s]$/.test(k)&&!isField(e.target)){hide(2500)}
 });
 })();
